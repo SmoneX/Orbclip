@@ -1,0 +1,66 @@
+[package]
+name = "orbclip"
+version = "0.2.0"
+description = "Orbclip - a lightweight floating-orb screenshot tool that hands files to desktop AI agents"
+authors = ["The Orbclip Authors"]
+edition = "2021"
+rust-version = "1.90"
+license = "Apache-2.0"
+
+[lib]
+name = "orbclip_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.4", features = [] }
+
+[dependencies]
+tauri = { version = "2.12.5", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2.4.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+xcap = "0.9.10"
+image = { version = "0.25.10", features = ["png"] }
+arboard = { version = "3.7.0", features = ["image-data"] }
+drag = "2.1.1"
+base64 = "0.22"
+chrono = "0.4.45"
+uuid = { version = "1.29.2", features = ["v4"] }
+
+# Autostart writes ONE value under HKCU\...\Run. Using the registry API instead
+# of shelling out to `reg.exe` keeps the app working on locked-down machines
+# where reg.exe is disabled, and avoids a console flash from a GUI process.
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+# "Open file location" uses SHOpenFolderAndSelectItems. Shelling out to
+# `explorer /select,…` is unreliable because explorer parses its own raw
+# command line and ignores \" escaping — the argument silently degraded to
+# "open the Desktop".
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# X11 active-window lookup (EWMH _NET_ACTIVE_WINDOW). Pure Rust bindings to the
+# already-present libxcb (xcap links it too); no extra system package needed.
+[target.'cfg(target_os = "linux")'.dependencies]
+xcb = "1.7"
+gtk = "0.18"
+gdkx11 = "0.18"
+
+[features]
+default = []
+# Reserved for the P1 settings window, which will get native Acrylic/Mica blur.
+# The floating orb itself must stay fully transparent (no square glass panel).
+native-blur = []
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "abort"

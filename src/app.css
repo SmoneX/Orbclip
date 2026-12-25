@@ -1,0 +1,74 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI Variable', 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  font-size: 13px;
+  color: #1f2d4d;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  /* Design tokens for the pale-blue + white frosted-glass surface.
+     The window itself stays transparent: only the cards/panels carry the
+     frosted-glass treatment. */
+  --ob-blue: #2b7cf6;
+  --ob-blue-deep: #1b5fd0;
+  --ob-blue-soft: #8fc2ff;
+  --ob-ink: #1f2d4d;
+  --ob-ink-soft: #6079a4;
+  --ob-red: #ff4238;
+  --ob-card: rgba(255, 255, 255, 0.78);
+  --ob-card-hi: rgba(255, 255, 255, 0.94);
+  --ob-stroke: rgba(255, 255, 255, 0.92);
+  --ob-shadow: 0 10px 28px rgba(45, 96, 176, 0.22), 0 2px 8px rgba(45, 96, 176, 0.12);
+  --ob-inner: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(160, 196, 246, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+
+/* ---- frosted white / pale-blue surface (reference artwork) ---- */
+.glass {
+  background: linear-gradient(155deg, var(--ob-card-hi), rgba(226, 240, 255, 0.72));
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--ob-stroke);
+  box-shadow: var(--ob-shadow), var(--ob-inner);
+}
+
+.glass-soft {
+  background: rgba(250, 253, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--ob-stroke);
+  box-shadow: 0 6px 18px rgba(45, 96, 176, 0.16);
+}
+
+.pill { border-radius: 999px; }
+.muted { color: var(--ob-ink-soft); }
+.tiny { font-size: 11px; }
+
+/* Small bilingual caption used under every icon card. */
+.cap-cn { display: block; font-size: 11px; font-weight: 650; line-height: 1.25; color: var(--ob-ink); }
+.cap-en { display: block; font-size: 8px; font-weight: 500; line-height: 1.3; letter-spacing: .2px; color: var(--ob-ink-soft); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(43, 124, 246, 0.28); border-radius: 8px; }
