@@ -1,5 +1,7 @@
 # Orbclip 项目简介
 
+[中文](OVERVIEW.md) | [English](OVERVIEW.en.md)
+
 Orbclip 是一个悬浮球式的桌面截图工具：按下全局热键截取整个活动窗口或任意区域，做轻量标注，自动复制到剪贴板，并把截图文件拖进任意桌面应用或 AI 对话窗口。
 
 ![Orbclip 在 Ubuntu 24.04（GNOME Xorg）桌面运行：悬浮球、最近截图轮盘与保存提示](images/overview.jpg)

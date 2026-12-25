@@ -83,7 +83,8 @@ src-tauri/src/
   window_detect.rs      活动窗口识别（Windows DWM / Linux X11）
   platform.rs           平台 trait seam（跨平台约定文档）
 
-docs/OVERVIEW.md        项目简介（对外说明）
+docs/OVERVIEW.md        项目简介（中文，对外说明）
+docs/OVERVIEW.en.md     项目简介（English）
 docs/OPEN-SOURCE-AUDIT.md  开源前审计记录
 docs/TESTING.md         手工验收清单（含设置完整性、Linux 验证记录）
 docs/COMPLIANCE.md      开源合规说明
@@ -176,7 +177,7 @@ Linux 版只写入用户目录（`~/.config/app.orbclip.desktop/`、`~/.local/sh
 ## 8. 开源与许可
 
 - 许可证：**Apache-2.0**（含明示专利授权），第三方组件见 `NOTICE`，许可证全文见 `THIRD-PARTY-LICENSES.md`，合规清单见 `docs/COMPLIANCE.md`。
-- 项目简介见 `docs/OVERVIEW.md`；开源前审计记录见 `docs/OPEN-SOURCE-AUDIT.md`。本项目仅提供源码，不发布预编译安装包或二进制。
+- 项目简介见 `docs/OVERVIEW.md`（[English](docs/OVERVIEW.en.md)）；开源前审计记录见 `docs/OPEN-SOURCE-AUDIT.md`。本项目仅提供源码，不发布预编译安装包或二进制。
 - 应用内声明分三层：首次启动勾选知悉 → 设置页摘要 → 应用内完整条款；知悉版本与时间记录在 `settings.json`。声明只约束本项目官方发布的构建，第三方修改版由其发布者负责。
 - **跨平台移植（macOS / Linux）**：交接文档 `docs/HANDOFF.md` 面向接手的开发者 /
   AI Agent，覆盖架构铁律、平台差异（TCC 权限、Wayland 限制、打包签名）、
